@@ -72,6 +72,10 @@ To apply the trained model to your own 3D Dixon CMR data **without writing any c
 
 ## Citation
 
-If you use this code or method, please cite our preprint:
+If you use this code, the model weights, or the method, please cite our paper:
 
-> Noyan H, Hickstein R, Ammann C, Kuhnt J, Fenski M, Prieto C, Botnar RM, Hadler T, Hickstein C, Daud E, Blaszczyk E, Gröschel J, Lim C, Schulz-Menger J. Deep-Learning-based Quantification of Epicardial Adipose Tissue by 3D Dixon Cardiovascular Magnetic Resonance. medRxiv 2026. https://doi.org/10.64898/2026.06.30.26356920
+> Noyan H, Hickstein R, Ammann C, Kuhnt J, Fenski M, Prieto C, Botnar RM, Hadler T, Hickstein C, Daud E, Blaszczyk E, Gröschel J, Lim C, Schulz-Menger J. Deep-Learning-based Quantification of Epicardial Adipose Tissue by 3D Dixon Cardiovascular Magnetic Resonance. *Journal of Cardiovascular Magnetic Resonance* 2026:103723. https://doi.org/10.1016/j.jocmr.2026.103723
+
+## License
+
+The code and model weights are released under the [Apache License 2.0](LICENSE). Use, including commercial use, requires attribution to the original authors by citing the paper above (see [NOTICE](NOTICE)).
