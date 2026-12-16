@@ -3,34 +3,30 @@ Model Weights and Inference Pipeline for ventricular Epicardial Adipose Tissue a
 
 ## About This Repository
 
-This repository contains the trained model weights and inference pipeline for our deep-learning-based method for ventricular epicardial adipose tissue (EAT) quantification from isotropic 3D Dixon cardiovascular magnetic resonance (CMR) (see [Citation](#citation) below).
+This repository documents the inference pipeline and links to the trained model weights for our deep-learning-based method for ventricular epicardial adipose tissue (EAT) quantification from isotropic 3D Dixon cardiovascular magnetic resonance (CMR) (see [Citation](#citation) below).
 
 ## Model Weights
 
-The complete trained model (5-fold nnU-Net v2 ensemble, `3d_fullres` configuration) is published as a [GitHub Release](https://github.com/HalilNoyan/FatNet/releases/tag/v1.0-weights), split into two archives because a single file would exceed GitHub's 2 GB release-asset limit:
+The trained model (5-fold nnU-Net v2 ensemble, `3d_fullres` configuration) is hosted on Hugging Face: **[wg-cmr/EAT3D](https://huggingface.co/wg-cmr/EAT3D)**. It contains the dataset/plans metadata and `checkpoint_final.pth` for each fold (the checkpoint nnU-Net uses at inference by default).
 
-- `FatNet_EAT_weights_v1_part1.zip` — dataset/plans metadata, training logs, and `checkpoint_final.pth` per fold (the checkpoint nnU-Net uses at inference by default)
-- `FatNet_EAT_weights_v1_part2_checkpoint_best.zip` — `checkpoint_best.pth` per fold
-
-Download both and extract them into the **same** destination folder — they merge into one complete model directory:
+Download it with the Hugging Face CLI:
 
 ```bash
-mkdir -p nnUNet_results/Dataset003
-unzip FatNet_EAT_weights_v1_part1.zip -d nnUNet_results/Dataset003
-unzip FatNet_EAT_weights_v1_part2_checkpoint_best.zip -d nnUNet_results/Dataset003
+pip install -U huggingface_hub
+hf download wg-cmr/EAT3D --include "Dataset001/*" --local-dir nnUNet_results
 ```
 
 Resulting structure:
 
 ```
 nnUNet_results/
-└── Dataset003/
+└── Dataset001/
     └── nnUNetTrainer__nnUNetPlans__3d_fullres/
         ├── dataset.json
+        ├── dataset_fingerprint.json
         ├── plans.json
         ├── fold_0/
-        │   ├── checkpoint_final.pth
-        │   └── checkpoint_best.pth
+        │   └── checkpoint_final.pth
         └── ... (fold_1 – fold_4)
 ```
 
@@ -41,7 +37,7 @@ nnUNet_results/
    pip install nnunetv2
    ```
 
-2. Point nnU-Net at the extracted weights folder. `nnUNet_raw` and `nnUNet_preprocessed` must exist but are not actually read at inference time — any empty directories work:
+2. Point nnU-Net at the downloaded `nnUNet_results` folder. `nnUNet_raw` and `nnUNet_preprocessed` must exist but are not actually read at inference time — any empty directories work:
    ```bash
    export nnUNet_results=/path/to/nnUNet_results
    export nnUNet_raw=/path/to/some/empty/dir
@@ -61,7 +57,7 @@ nnUNet_results/
 
 4. Run inference:
    ```bash
-   nnUNetv2_predict -i /path/to/input -o /path/to/output -d 003 -c 3d_fullres -f 0 1 2 3 4
+   nnUNetv2_predict -i /path/to/input -o /path/to/output -d 001 -c 3d_fullres -f 0 1 2 3 4
    ```
 
    Output segmentations use label `1` for ventricular EAT (`0` = background). Add `-device cpu` or `-device mps` if you don't have an NVIDIA GPU (default is `cuda`).
